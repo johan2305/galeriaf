@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Galería Fotográfica Accesible</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f5f5f5;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 900px;
+      margin: auto;
+    }
+    figure {
+      margin: 0;
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    img {
+      max-width: 100%;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Mi Galería Fotográfica Accesible</h1>
+  <div class="gallery">
+    <figure>
+      <img src="https://picsum.photos/id/1015/300/200" alt="Paisaje de montaña con río">
+      <figcaption>Montañas y río</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/id/1025/300/200" alt="Perro labrador">
+      <figcaption>Perro Labrador</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/id/1035/300/200" alt="Bosque con árboles altos">
+      <figcaption>Bosque</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/id/1045/300/200" alt="Montaña cubierta de nieve">
+      <figcaption>Nieve en la montaña</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/id/1055/300/200" alt="Ciudad iluminada de noche">
+      <figcaption>Ciudad nocturna</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/id/1065/300/200" alt="Camino entre flores">
+      <figcaption>Camino floral</figcaption>
+    </figure>
+  </div>
+
+  <script>
+    // Añadir tabindex automáticamente
+    window.onload = function() {
+      const figuras = document.querySelectorAll("figure");
+      figuras.forEach((fig, i) => {
+        fig.setAttribute("tabindex", i + 1);
+      });
+      console.log("Tabindex añadido correctamente");
+    };
+
+    // Eventos de ratón
+    const figuras = document.querySelectorAll("figure");
+    figuras.forEach(fig => {
+      fig.onmouseover = () => fig.style.background = "#d0f0ff";
+      fig.onmouseleave = () => fig.style.background = "white";
+      fig.onfocus = () => fig.style.border = "3px solid blue";
+      fig.onblur = () => fig.style.border = "none";
+    });
+
+    // Acceso por teclado (ej: presionar Enter en la imagen)
+    document.addEventListener("keydown", e => {
+      if (e.key === "Enter" && document.activeElement.tagName === "FIGURE") {
+        alert("Seleccionaste: " + document.activeElement.innerText);
+      }
+    });
+  </script>
+</body>
+</html>
